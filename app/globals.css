@@ -1,0 +1,676 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, sans-serif;
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-online: var(--online);
+  --color-online-foreground: var(--online-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  /* GertisGaaf brand: black stage, neon-blue crown glow, white brush type, purple hoodie */
+  --background: oklch(0.13 0.03 260);
+  --foreground: oklch(0.98 0.005 250);
+  --card: oklch(0.18 0.04 260);
+  --card-foreground: oklch(0.98 0.005 250);
+  --popover: oklch(0.18 0.04 260);
+  --popover-foreground: oklch(0.98 0.005 250);
+  --primary: oklch(0.72 0.17 240);
+  --primary-foreground: oklch(0.13 0.03 260);
+  --secondary: oklch(0.23 0.05 260);
+  --secondary-foreground: oklch(0.98 0.005 250);
+  --muted: oklch(0.23 0.05 260);
+  --muted-foreground: oklch(0.75 0.03 255);
+  --accent: oklch(0.72 0.17 305);
+  --accent-foreground: oklch(0.13 0.03 260);
+  --teal: oklch(0.84 0.11 230);
+  --gold: oklch(0.85 0.16 88);
+  --destructive: oklch(0.65 0.23 25);
+  --online: oklch(0.8 0.2 150);
+  /* Gaaf Crush pieces: hues spread far apart, none gold (gold is reserved for trophies) */
+  --piece-red: oklch(0.64 0.24 25);
+  --piece-orange: oklch(0.76 0.17 55);
+  --piece-green: oklch(0.78 0.2 145);
+  --piece-blue: oklch(0.64 0.19 255);
+  --piece-purple: oklch(0.66 0.24 315);
+  --world-1: oklch(0.8 0.18 145);
+  --world-2: oklch(0.8 0.15 70);
+  --world-3: oklch(0.86 0.11 215);
+  --world-4: oklch(0.74 0.21 350);
+  --world-5: oklch(0.82 0.13 185);
+  --world-6: oklch(0.72 0.2 35);
+  --world-7: oklch(0.86 0.14 90);
+  --world-8: oklch(0.74 0.16 255);
+  --world-9: oklch(0.72 0.17 305);
+  --world-10: oklch(0.84 0.15 85);
+  --online-foreground: oklch(0.13 0.03 260);
+  --border: oklch(0.3 0.07 255);
+  --input: oklch(0.34 0.07 255);
+  --ring: oklch(0.72 0.17 240);
+  --radius: 0.75rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    scroll-padding-top: 5rem;
+    scroll-padding-bottom: 6rem;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+.neon {
+  text-shadow:
+    0 0 12px color-mix(in oklch, var(--primary) 70%, transparent),
+    0 3px 0 var(--background);
+}
+
+.hero-shade {
+  background:
+    linear-gradient(to bottom, color-mix(in oklch, var(--background) 55%, transparent) 0%, transparent 30%),
+    linear-gradient(to top, var(--background) 8%, color-mix(in oklch, var(--background) 75%, transparent) 45%, transparent 80%);
+}
+
+@media (min-width: 64rem) {
+  .home-grid > :is([aria-labelledby='lobby-title'], [aria-labelledby='chaos-title']) {
+    grid-column: 1 / -1;
+  }
+  .home-grid > :is([aria-labelledby='next-stream-title'], [aria-labelledby='player-of-week-title'], [aria-labelledby='goat-of-week-title']) {
+    grid-column: span 4;
+    align-self: stretch;
+  }
+  .home-grid > :is([aria-labelledby='next-stream-title'], [aria-labelledby='player-of-week-title'], [aria-labelledby='goat-of-week-title']) > :last-child {
+    margin-top: auto;
+  }
+  .home-grid > [aria-labelledby='bell-promo-title'] {
+    grid-column: 8 / span 5;
+    margin-top: 1.5rem;
+  }
+}
+
+.cta-glow {
+  box-shadow: 0 0 32px color-mix(in oklch, var(--primary) 55%, transparent);
+}
+
+.step-card {
+  transition: border-color 200ms, transform 200ms;
+}
+.step-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+}
+
+@keyframes reveal-up {
+  from { opacity: 0.6; transform: translateY(18px); }
+  to { opacity: 1; transform: none; }
+}
+.reveal {
+  animation: reveal-up 700ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes hero-pan {
+  from { transform: scale(1.12); }
+  to { transform: scale(1); }
+}
+.hero-pan {
+  animation: hero-pan 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes ticker {
+  to { transform: translateX(calc(-50% - 1rem)); }
+}
+.ticker {
+  animation: ticker 40s linear infinite;
+}
+.ticker:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal, .hero-pan, .ticker { animation: none; }
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 3px var(--primary),
+    0 0 28px color-mix(in oklch, var(--primary) 65%, transparent);
+}
+
+@keyframes rec {
+  50% {
+    opacity: 0.25;
+  }
+}
+.rec-dot {
+  animation: rec 1.4s steps(1) infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.rise {
+  animation: rise 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.cell-glow {
+  box-shadow: 0 0 14px color-mix(in oklch, var(--primary) 60%, transparent);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}
+.stamp > span {
+  animation: stamp 0.35s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  background: color-mix(in oklch, var(--background) 70%, transparent);
+}
+
+@keyframes bingo-pulse {
+  50% {
+    box-shadow: 0 0 32px color-mix(in oklch, var(--accent) 70%, transparent);
+  }
+}
+.bingo-win {
+  animation: bingo-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes live-pulse {
+  50% {
+    box-shadow: 0 0 28px color-mix(in oklch, var(--online) 75%, transparent);
+  }
+}
+.live-pulse {
+  animation: live-pulse 1.8s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rec-dot,
+  .rise,
+  .stamp > span,
+  .bingo-win,
+  .live-pulse {
+    animation: none;
+  }
+}
+
+@keyframes stack-fall {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--drift, 0px), 320px) rotate(var(--spin, 0deg));
+    opacity: 0;
+  }
+}
+.stack-fall {
+  animation: stack-fall 900ms cubic-bezier(0.55, 0, 0.9, 0.45) forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .stack-fall {
+    animation: stack-fall 1ms forwards;
+  }
+}
+
+.stack-stage {
+  background:
+    linear-gradient(to bottom, color-mix(in oklch, var(--background) 35%, transparent), var(--background) 92%),
+    url('/images/vice-city-hero.jpg') center / cover;
+}
+.stack-block {
+  border: 2px solid var(--c);
+  background: color-mix(in oklch, var(--c) 30%, var(--background));
+  box-shadow:
+    inset 0 -4px 0 color-mix(in oklch, var(--c) 45%, transparent),
+    0 0 14px color-mix(in oklch, var(--c) 55%, transparent);
+}
+.stack-mover {
+  border: 2px solid var(--foreground);
+  background: color-mix(in oklch, var(--foreground) 85%, var(--primary));
+  box-shadow: 0 0 22px color-mix(in oklch, var(--primary) 80%, transparent);
+}
+
+.crush-board {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(color-mix(in oklch, var(--border) 50%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--border) 50%, transparent) 1px, transparent 1px);
+  background-size: 12.5% 12.5%;
+  box-shadow: 0 0 28px color-mix(in oklch, var(--primary) 40%, transparent);
+}
+.crush-cell {
+  transition: left 240ms cubic-bezier(0.3, 1.3, 0.5, 1), top 240ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.crush-cell:focus-visible .crush-tile {
+  outline: 3px solid var(--foreground);
+  outline-offset: 1px;
+}
+.crush-tile {
+  position: relative;
+  overflow: hidden;
+  color: var(--c);
+  border: 2px solid color-mix(in oklch, var(--c) 80%, transparent);
+  background: color-mix(in oklch, var(--c) 20%, var(--card));
+  box-shadow:
+    inset 0 -3px 0 color-mix(in oklch, var(--c) 40%, transparent),
+    0 0 10px color-mix(in oklch, var(--c) 35%, transparent);
+  transition: transform 160ms, box-shadow 160ms;
+}
+.crush-selected {
+  transform: scale(1.12);
+  box-shadow:
+    0 0 0 2px var(--foreground),
+    0 0 20px var(--c);
+}
+.crush-row::before,
+.crush-col::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0.45;
+  background: repeating-linear-gradient(var(--dir), transparent 0 5px, var(--c) 5px 7px);
+}
+.crush-row::before { --dir: 0deg; }
+.crush-col::before { --dir: 90deg; }
+.crush-bomb {
+  color: var(--background);
+  border-color: var(--foreground);
+  background: radial-gradient(circle, var(--foreground) 35%, var(--accent) 75%, var(--primary));
+  box-shadow: 0 0 16px color-mix(in oklch, var(--accent) 80%, transparent);
+}
+.crush-ice {
+  border-radius: 0.5rem;
+  background: color-mix(in oklch, var(--teal) 16%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--teal) 50%, transparent);
+}
+.crush-ice-double {
+  background:
+    repeating-linear-gradient(45deg, color-mix(in oklch, var(--teal) 30%, transparent) 0 4px, transparent 4px 9px),
+    color-mix(in oklch, var(--teal) 26%, transparent);
+  box-shadow: inset 0 0 0 2px var(--teal);
+}
+  .crush-crate {
+  background:
+  repeating-linear-gradient(90deg, color-mix(in oklch, var(--c) 22%, transparent) 0 3px, transparent 3px 11px),
+  color-mix(in oklch, var(--c) 12%, var(--card));
+  border-style: dashed;
+  }
+  .crush-crate-strong {
+  border-style: double;
+  border-width: 4px;
+  }
+  .crush-locked .crush-chain {
+  background: color-mix(in oklch, var(--background) 45%, transparent);
+  }
+  .crush-locked {
+  box-shadow: inset 0 0 0 2px var(--foreground);
+  }
+  @keyframes crush-hit {
+  25% { transform: translateX(-8%) rotate(-6deg); }
+  75% { transform: translateX(8%) rotate(6deg); }
+  }
+  .crush-hit {
+  animation: crush-hit 220ms ease-in-out;
+  }
+  @keyframes crush-timer-low {
+  50% { transform: scale(1.25); }
+  }
+  .crush-timer-low {
+  animation: crush-timer-low 700ms ease-in-out infinite;
+  }
+  @keyframes crush-pop {
+  to {
+    transform: scale(1.35);
+    opacity: 0;
+  }
+}
+.crush-pop {
+  animation: crush-pop 220ms ease-in forwards;
+}
+@keyframes crush-drop {
+  from {
+    transform: translateY(-70%);
+    opacity: 0;
+  }
+}
+.crush-drop {
+  animation: crush-drop 260ms cubic-bezier(0.3, 1.3, 0.5, 1) both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .crush-cell,
+  .crush-tile { transition: none; }
+ .crush-pop,
+ .crush-hit,
+ .crush-drop { animation-duration: 1ms; }
+ .crush-timer-low { animation: none; }
+}
+
+.poll-bar {
+  transition: width 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .poll-bar { transition: none; }
+}
+
+/* Gaaf Crush effects */
+.crush-beam {
+  border-radius: 9999px;
+  background: linear-gradient(var(--beam-dir, 90deg), transparent, var(--teal), var(--foreground), var(--teal), transparent);
+  box-shadow: 0 0 18px var(--teal);
+  animation: crush-beam 650ms ease-out forwards;
+}
+.crush-beam-row { --beam-dir: 90deg; transform-origin: center; }
+.crush-beam-col { --beam-dir: 180deg; transform-origin: center; }
+@keyframes crush-beam {
+  0% { opacity: 0; transform: scale(0.1, 0.4); }
+  25% { opacity: 1; transform: scale(1, 0.7); }
+  100% { opacity: 0; transform: scale(1.05, 0.15); }
+}
+.crush-beam-col { animation-name: crush-beam-col; }
+@keyframes crush-beam-col {
+  0% { opacity: 0; transform: scale(0.4, 0.1); }
+  25% { opacity: 1; transform: scale(0.7, 1); }
+  100% { opacity: 0; transform: scale(0.15, 1.05); }
+}
+
+.crush-wave {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3rem;
+  height: 3rem;
+  margin: -1.5rem 0 0 -1.5rem;
+  border-radius: 9999px;
+  border: 3px solid var(--accent);
+  box-shadow: 0 0 24px var(--accent), inset 0 0 16px var(--accent);
+  animation: crush-wave 650ms ease-out forwards;
+}
+@keyframes crush-wave {
+  0% { opacity: 1; transform: scale(0.2); }
+  100% { opacity: 0; transform: scale(3.2); }
+}
+.crush-spark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  border-radius: 9999px;
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  animation: crush-spark 600ms ease-out forwards;
+}
+@keyframes crush-spark {
+  0% { opacity: 1; transform: rotate(var(--a)) translateX(0); }
+  100% { opacity: 0; transform: rotate(var(--a)) translateX(4.5rem) scale(0.3); }
+}
+
+.crush-born { animation: crush-born 500ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes crush-born {
+  0% { transform: scale(0.4); filter: brightness(2.2); }
+  60% { transform: scale(1.18); filter: brightness(1.5); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+.crush-shake { animation: crush-shake 320ms ease-in-out; }
+@keyframes crush-shake {
+  0%, 100% { transform: translate(0, 0); }
+  20% { transform: translate(-4px, 2px); }
+  40% { transform: translate(4px, -2px); }
+  60% { transform: translate(-3px, -1px); }
+  80% { transform: translate(2px, 1px); }
+}
+
+.crush-confetti {
+  position: absolute;
+  top: -12px;
+  width: 8px;
+  height: 14px;
+  border-radius: 2px;
+  opacity: 0;
+  animation: crush-confetti 1600ms cubic-bezier(0.25, 0.6, 0.4, 1) forwards;
+}
+@keyframes crush-confetti {
+  0% { opacity: 1; transform: translateY(0) rotate(0); }
+  100% { opacity: 0; transform: translateY(420px) rotate(calc(var(--spin) * 540deg)); }
+}
+
+.crush-star { animation: crush-star 520ms cubic-bezier(0.34, 1.56, 0.64, 1) backwards; }
+@keyframes crush-star {
+  0% { opacity: 0; transform: scale(0) rotate(-40deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); }
+}
+
+.crush-node-open { animation: crush-node 1.6s ease-in-out infinite; }
+@keyframes crush-node {
+  0%, 100% { box-shadow: 0 0 0 0 color-mix(in oklch, var(--node-glow, var(--accent)) 70%, transparent); }
+  50% { box-shadow: 0 0 0 10px color-mix(in oklch, var(--node-glow, var(--accent)) 0%, transparent); }
+  }
+  .crush-world-in { animation: crush-world-in 700ms ease-out; }
+  @keyframes crush-world-in {
+  from { opacity: 0; transform: scale(1.08); }
+  to { opacity: 1; transform: scale(1); }
+  }
+  .crush-world-banner { animation: crush-world-banner 2200ms ease-in-out forwards; }
+  @keyframes crush-world-banner {
+  0% { opacity: 0; }
+  15%, 75% { opacity: 1; }
+  100% { opacity: 0; }
+  }
+  .crush-world-banner > :last-child { animation: crush-world-name 700ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes crush-world-name {
+  from { transform: scale(0.6); }
+  to { transform: scale(1); }
+  }
+.crush-land { animation: crush-land 700ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes crush-land {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); filter: brightness(1.6); }
+  100% { transform: scale(1.1); }
+}
+.crush-marker {
+  transition: left 750ms cubic-bezier(0.45, 0, 0.25, 1), top 750ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+.crush-hop { animation: crush-hop 750ms cubic-bezier(0.3, 0, 0.3, 1); }
+@keyframes crush-hop {
+  0% { transform: translateY(0) scale(1, 1); }
+  15% { transform: translateY(2px) scale(1.15, 0.85); }
+  50% { transform: translateY(-28px) scale(0.95, 1.08); }
+  85% { transform: translateY(0) scale(1.12, 0.88); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+.crush-low { animation: crush-low 450ms ease-out; }
+@keyframes crush-low {
+  0% { transform: scale(1.5); }
+  100% { transform: scale(1); }
+}
+.crush-full { box-shadow: 0 0 12px var(--accent); }
+
+.crush-bump { animation: crush-bump 320ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+  @keyframes crush-bump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+  }
+  .crush-goal-done { animation: crush-goal-done 520ms cubic-bezier(0.34, 1.56, 0.64, 1); box-shadow: 0 0 14px color-mix(in oklch, var(--online) 45%, transparent); }
+  @keyframes crush-goal-done {
+  0% { transform: scale(0.6); }
+  60% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+  }
+
+  .crush-hint { animation: crush-hint 1.1s ease-in-out infinite; }
+  @keyframes crush-hint {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.1) rotate(-6deg); }
+  50% { transform: scale(1.1) rotate(6deg); }
+  75% { transform: scale(1) rotate(0deg); }
+  }
+
+  .crush-golden {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: color-mix(in oklch, var(--accent) 35%, var(--card));
+  box-shadow: 0 0 12px color-mix(in oklch, var(--accent) 70%, transparent), inset 0 0 8px color-mix(in oklch, var(--accent) 50%, transparent);
+  }
+  .crush-golden::after {
+  content: '';
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(115deg, transparent 40%, color-mix(in oklch, var(--foreground) 70%, transparent) 50%, transparent 60%);
+  animation: crush-shine 2.2s ease-in-out infinite;
+  pointer-events: none;
+  }
+  @keyframes crush-shine {
+  0% { transform: translateX(-60%); }
+  60%, 100% { transform: translateX(60%); }
+  }
+
+  .crush-trophy {
+  border-width: 3px;
+  border-color: color-mix(in oklch, var(--gold) 70%, var(--foreground));
+  color: var(--background);
+  background: linear-gradient(160deg, color-mix(in oklch, var(--gold) 70%, var(--foreground)), var(--gold) 55%, color-mix(in oklch, var(--gold) 75%, var(--background)));
+  box-shadow: 0 0 14px color-mix(in oklch, var(--gold) 70%, transparent);
+  animation: crush-trophy-bob 1.4s ease-in-out infinite;
+  }
+  @keyframes crush-trophy-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+  }
+  .crush-trophy.crush-landed {
+  animation: crush-trophy-out 0.36s ease-in forwards;
+  }
+  @keyframes crush-trophy-out {
+  0% { transform: scale(1); opacity: 1; }
+  40% { transform: scale(1.25); opacity: 1; }
+  100% { transform: translateY(70%) scale(0.4); opacity: 0; }
+  }
+  .crush-exit {
+  animation: crush-exit-nudge 1.2s ease-in-out infinite;
+  }
+  @keyframes crush-exit-nudge {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(3px); opacity: 1; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+  .crush-bump, .crush-goal-done, .crush-hint, .crush-golden::after, .crush-trophy, .crush-exit { animation: none; }
+  .crush-trophy.crush-landed { animation-duration: 1ms; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+  .crush-beam, .crush-beam-col, .crush-wave, .crush-spark, .crush-confetti { animation-duration: 1ms; }
+  .crush-born, .crush-shake, .crush-star, .crush-node-open, .crush-land, .crush-hop, .crush-low, .crush-world-in, .crush-world-banner > :last-child { animation: none; }
+  .crush-marker { transition: none; }
+}
+
+.copy-guard body {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.copy-guard img {
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.copy-guard :is(input, textarea, select, [contenteditable='true']) {
+  -webkit-user-select: text;
+  user-select: text;
+  -webkit-touch-callout: default;
+}
+
+.gta-map, .gta-map.leaflet-container {
+  background: oklch(0.42 0.09 235);
+  font-family: inherit;
+}
+
+.map-pin {
+  display: flex;
+  width: 32px;
+  height: 32px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid var(--background);
+  background: var(--primary);
+  color: var(--background);
+  box-shadow: 0 2px 8px oklch(0 0 0 / 0.45);
+  transition: transform 150ms ease;
+}
+.map-pin[data-tone='accent'] { background: var(--accent); }
+.map-pin[data-tone='gold'] { background: var(--gold); }
+.map-pin[data-tone='teal'] { background: var(--teal); }
+.map-pin[data-tone='online'] { background: var(--online); }
+.map-pin[data-found='true'] { opacity: 0.45; }
+.map-pin[data-selected='true'] {
+  transform: scale(1.3);
+  border-color: var(--foreground);
+  opacity: 1;
+}
+.map-pin-pending {
+  background: var(--foreground);
+  border-color: var(--primary);
+  border-width: 4px;
+}
+.gta-map, .gta-map .leaflet-container { background: #2f7d8c !important; }
+
+
+.gta-map .leaflet-bar {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.gta-map .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 22px;
+  background: var(--card);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+.gta-map .leaflet-bar a:hover { background: var(--secondary); }

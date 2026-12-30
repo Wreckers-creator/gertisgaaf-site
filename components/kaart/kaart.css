@@ -1,0 +1,154 @@
+.kaart-root {
+  --kc-gebieden: var(--primary);
+  --kc-wijken: var(--teal);
+  --kc-winkels: var(--accent);
+  --kc-uitgaan: oklch(0.76 0.15 20);
+  --kc-voertuigen: var(--gold);
+  --kc-activiteiten: var(--online);
+  --kc-landmarks: oklch(0.9 0.02 250);
+  --kc-verhaal: oklch(0.78 0.14 350);
+  --kc-geheimen: oklch(0.8 0.14 60);
+}
+.kaart-root .leaflet-image-layer{transform-origin:0 0!important;max-width:none!important;object-fit:fill!important}
+
+.kaart-kleur-gebieden { --kc: var(--kc-gebieden); }
+.kaart-kleur-wijken { --kc: var(--kc-wijken); }
+.kaart-kleur-winkels { --kc: var(--kc-winkels); }
+.kaart-kleur-uitgaan { --kc: var(--kc-uitgaan); }
+.kaart-kleur-voertuigen { --kc: var(--kc-voertuigen); }
+.kaart-kleur-activiteiten { --kc: var(--kc-activiteiten); }
+.kaart-kleur-landmarks { --kc: var(--kc-landmarks); }
+.kaart-kleur-verhaal { --kc: var(--kc-verhaal); }
+.kaart-kleur-geheimen { --kc: var(--kc-geheimen); } .kaart-marker[data-zekerheid='C'] .kaart-pin { width: 44px; height: 44px; margin: -4px; opacity: 0.82; border-style: dashed; } .kaart-marker[data-zekerheid='C'] .kaart-label { text-transform: uppercase; letter-spacing: 0.04em; }
+
+.kaart-swatch {
+  background: var(--kc);
+  color: var(--background);
+}
+.kaart-bar-fill {
+  background: var(--kc, var(--primary));
+}
+
+.kaart-map,
+.kaart-map.leaflet-container {
+  background:#2f7d8c;
+  font-family: inherit;
+  outline-offset: -2px;
+}
+
+.kaart-marker {
+  position: relative;
+  width: 36px;
+  height: 36px;
+}
+.kaart-marker:focus-visible {
+  outline: none;
+}
+.kaart-pin {
+  display: flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  border: 2px solid var(--background);
+  background: var(--kc);
+  color: var(--background);
+  box-shadow: 0 2px 8px oklch(0 0 0 / 0.5);
+  transition: transform 150ms ease;
+}
+.kaart-marker[data-gebied='true'] .kaart-pin {
+  width: 40px;
+  height: 40px;
+  margin: -2px;
+}
+.kaart-marker[data-found='true'] .kaart-pin {
+  box-shadow: 0 0 0 3px var(--online), 0 2px 8px oklch(0 0 0 / 0.5);
+}
+.kaart-marker[data-selected='true'] .kaart-pin {
+  transform: scale(1.25);
+  border-color: var(--foreground);
+}
+hover .kaart-pin,
+.leaflet-marker-icon:focus-visible .kaart-pin {
+  transform: scale(1.15);
+}
+.leaflet-marker-icon:focus-visible .kaart-pin {
+  outline: 3px solid var(--foreground);
+  outline-offset: 2px;
+}
+
+.kaart-label {
+  position: absolute;
+  top: 40px;
+  left: 50%;
+  transform: translateX(calc(-50% + var(--kaart-dx, 0px)));
+  width: max-content;
+  max-width: 132px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: oklch(0.13 0.03 260 / 0.88);
+  color: var(--foreground);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-align: center;
+  white-space: normal;
+  pointer-events: none;
+  visibility: hidden;
+}
+.kaart-marker[data-pos='boven'] .kaart-label {
+  top: auto;
+  bottom: 39px;
+}
+.kaart-marker[data-pos='rechts'] .kaart-label {
+  top: 50%;
+  left: 40px;
+  transform: translateY(-50%);
+}
+.kaart-marker[data-pos='links'] .kaart-label {
+  top: 50%;
+  left: auto;
+  right: 40px;
+  transform: translateY(-50%);
+}
+.kaart-marker[data-gebied='true'] .kaart-label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+.kaart-marker[data-label='true'] .kaart-label,
+.leaflet-marker-icon:hover .kaart-label,
+.leaflet-marker-icon:focus-visible .kaart-label,
+.kaart-marker[data-selected='true'] .kaart-label {
+  visibility: visible;
+}
+.leaflet-marker-icon:hover,
+.leaflet-marker-icon:focus-visible {
+  z-index: 2000 !important;
+}
+
+.kaart-map .leaflet-bar {
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.kaart-map .leaflet-bar a {
+  width: 44px;
+  height: 44px;
+  line-height: 44px;
+  font-size: 22px;
+  background: var(--card);
+  color: var(--foreground);
+  border-color: var(--border);
+}
+.kaart-map .leaflet-bar a:hover {
+  background: var(--secondary);
+}
+
+.kaart-chips {
+  scrollbar-width: none;
+}
+.kaart-chips::-webkit-scrollbar {
+  display: none;
+}
