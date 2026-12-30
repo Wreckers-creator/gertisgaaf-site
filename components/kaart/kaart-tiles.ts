@@ -96,16 +96,21 @@ export function voegTilesToe(L: any, map: any) {
     tileSize: TILE_SIZE,
     pane: 'gtadb-tiles',
     minZoom: TILE_MIN_ZOOM,
+    minNativeZoom: 0,
     maxNativeZoom: TILE_MAX_NATIVE_ZOOM,
     maxZoom: TILE_MAX_ZOOM,
-    bounds: L.latLngBounds([0, 0], [KAART_RASTER, KAART_RASTER]),
+    bounds: L.latLngBounds([0, 0], [1024, 1024]),
     attribution: `${ATTRIBUTIE}. ${ATTRIBUTIE_WIJZIGING} ${DISCLAIMER}`,
-    // Ontbrekende tiles blijven doorzichtig, zodat de leonida.webp-
-    // terugvallaag eronder zichtbaar blijft.
+    // Ontbrekende tiles blijven doorzichtig (oceaan).
     errorTileUrl:
       'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',
   })
-laag.getTileUrl = (c: any) => tileUrl(c.z, c.y + Math.ceil(KAART_RASTER / TILE_SIZE * 2 ** c.z), c.x)
+  // GTADB-projectie (geverifieerd tegen de broncode van GTADB zelf):
+  // kolom = Leaflet-x; rij = Leaflet-y + 4 * 2^z (Leaflet telt y negatief
+  // vanaf lat=1024 in CRS.Simple; GTADB telt rijen vanaf de bovenkant
+  // van het 1024-raster). Controle: Vice City-pin -> tegel z6 (122,131)
+  // toont aantoonbaar downtown Vice City op straatniveau.
+  laag.getTileUrl = (c: any) => tileUrl(c.z, c.y + 4 * 2 ** c.z, c.x)
  laag.addTo(map)
   return laag
 }

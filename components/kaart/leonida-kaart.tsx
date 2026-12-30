@@ -80,23 +80,12 @@ zoomSnap:0,
       maxBounds: bounds.pad(1),
       maxBoundsViscosity: 0.8,
     })
-    const overlay = L.imageOverlay('/images/kaart/leonida.webp', bounds, { alt: 'Kaart van Leonida' }).addTo(map)
-    overlay.once('load', () => setStatus('ready'))
-    overlay.once('error', () => setStatus('error')); voegTilesToe(L,map)
+    voegTilesToe(L, map)
+    setStatus('ready')
     L.control.zoom({ position: 'topright', zoomInTitle: 'Inzoomen', zoomOutTitle: 'Uitzoomen' }).addTo(map)
-map.flyToBounds(bounds.pad(-0.1),{animate:false,padding:[0,0]})
-    map.on('click', () =>onSelectRef.current(null)); 
-const noordkust=document.createElementNS('http://www.w3.org/2000/svg','svg');noordkust.setAttribute('viewBox','0 0 1024 1024');noordkust.setAttribute('preserveAspectRatio','none');noordkust.innerHTML=`<defs><linearGradient id="noordwater" x1="0" y1="0" x2="0.7" y2="1"><stop offset="0" stop-color="#1d6a8a"/><stop offset="0.55" stop-color="#2a8ea4"/><stop offset="1" stop-color="#38a7ae"/></linearGradient><filter id="noordzacht" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="10"/></filter><filter id="noordzacht2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"/></filter></defs><path d="M-20,-20 H1044 L676,150 C645,96 590,66 515,52 C420,34 300,44 205,70 C118,94 55,128 -10,176 Z" fill="url(#noordwater)"/><ellipse cx="190" cy="52" rx="190" ry="34" fill="#6fc3c6" opacity="0.28" filter="url(#noordzacht)"/><ellipse cx="560" cy="26" rx="230" ry="30" fill="#9ad8d2" opacity="0.2" filter="url(#noordzacht)"/><path d="M-10,176 C55,128 118,94 205,70 C300,44 420,34 515,52 C590,66 645,96 676,150" fill="none" stroke="#8fd8d4" stroke-width="36" stroke-linecap="round" opacity="0.45" filter="url(#noordzacht)"/><path d="M-10,176 C55,128 118,94 205,70 C300,44 420,34 515,52 C590,66 645,96 676,150" fill="none" stroke="#57b8bd" stroke-width="18" stroke-linecap="round" opacity="0.55" filter="url(#noordzacht2)"/><path d="M-10,176 C55,128 118,94 205,70 C300,44 420,34 515,52 C590,66 645,96 676,150" fill="none" stroke="#e6d9a8" stroke-width="5" stroke-linecap="round" opacity="0.95"/><path d="M-10,179 C55,131 118,97 205,73 C300,47 420,37 515,55 C590,69 645,99 676,153" fill="none" stroke="#2e6b4f" stroke-width="2" stroke-linecap="round//="0.35"/>`/////noordkust,bounds,{interactive:false,className:'leonida-noordkust'}).addTo(map);map.setMaxZoom(2);map.fitBounds(bounds.pad(0.02),{animate:false,padding:[0,0]})
-map.on('click',()=>onSelectRef.current(null))
-
-    L.polygon([[1044,-20],[1044,1044],[874,676],[928,645],[958,590],[972,515],[990,420],[980,300],[954,205],[930,118],[896,55],[848,-20]],{color:'#8fd8d4',weight:14,opacity:1,fillColor:'#2a8ea4',fillOpacity:1,interactive:false}).addTo(map);L.polygon([[1044,-20],[1044,1044],[874,676],[928,645],[958,590],[972,515],[990,420],[980,300],[954,205],[930,118],[896,55],[848,-20]],{color:'#e6d9a8',weight:3,fill:false,interactive:false}).addTo(map);map.fitBounds(bounds.pad(0.02),{animate:false});
-noordkust.innerHTML=noordkust.innerHTML.replace('url(#noordwater)','#2a8ea4');
-noordkust.setAttribute('xmlns','http://www.w3.org/2000/svg');noordkust.setAttribute('width','1024');noordkust.setAttribute('height','1024');
-L.imageOverlay('data:image/svg+xml;utf8,'+encodeURIComponent(noordkust.outerHTML),bounds,{interactive:false,className:'leonida-noordkust',zIndex:450}).addTo(map);
-L.polygon([[1044,-20],[1044,1044],[874,676],[928,645],[958,590],[972,515],[990,420],[980,300],[954,205],[930,118],[896,55],[848,-20]],{renderer:L.canvas(),color:'#e6d9a8',weight:3,fillColor:'#2a8ea4',fillOpacity:1,interactive:false}).addTo(map);
-noordkust.innerHTML='<path d="M-20,-20 H1044 L676,150 C645,96 590,66 515,52 C420,34 300,44 205,70 C118,94 55,128 -10,176 Z" fill="#2a8ea4"/><path d="M-10,176 C55,128 118,94 205,70 C300,44 420,34 515,52 C590,66 645,96 676,150" fill="none" stroke="#8fd8d4" stroke-width="18" stroke-linecap="round" opacity="0.55"/><path d="M-10,176 C55,128 118,94 205,70 C300,44 420,34 515,52 C590,66 645,96 676,150" fill="none" stroke="#e6d9a8" stroke-width="5" stroke-linecap="round"/>';L.imageOverlay('data:image/svg+xml;utf8,'+encodeURIComponent(noordkust.outerHTML),bounds,{interactive:false,className:'leonida-noordkust',zIndex:460}).addTo(map);
-[[970,-20,1044,1044],[940,-20,970,700],[910,-20,940,520],[880,-20,910,360],[850,-20,880,220]].forEach(r=>L.rectangle([[r[0],r[1]],[r[2],r[3]]],{renderer:L.canvas(),stroke:false,fillColor:'#2a8ea4',fillOpacity:1,interactive:false}).addTo(map));
-layerRef.current = L.layerGroup().addTo(map)
+    map.fitBounds(bounds.pad(0.02), { animate: false })
+    map.on('click', () => onSelectRef.current(null))
+    layerRef.current = L.layerGroup().addTo(map)
     mapRef.current = map
 
     layoutRef.current = () => {

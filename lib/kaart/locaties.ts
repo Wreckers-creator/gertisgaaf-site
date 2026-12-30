@@ -75,7 +75,8 @@ export function slugify(naam: string) {
     .replace(/^-+|-+$/g, '')
 }
 
-// x/y are pixel positions on public/images/kaart/leonida.webp (1024x1024, y from the top).
+// x/y staan in GTADB-projectie (px0-raster 1024x1024, y vanaf de bovenkant):
+// omgerekend uit GTADB place-labels (exact) + TPS-warp op 61 controlepunten (schatting).
 const INVOER: Invoer[] = [
   {
     naam: 'Vice City',
@@ -86,8 +87,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Vice City',
-    x: 712,
-    y: 548,
+    x: 491.0,
+    y: 524.2,
   },
   {
     naam: 'Leonida Keys',
@@ -97,8 +98,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Leonida Keys',
-    x: 400,
-    y: 925,
+    x: 364.1,
+    y: 705.1,
   },
   {
     naam: 'Grassrivers',
@@ -109,8 +110,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Grassrivers',
-    x: 470,
-    y: 470,
+    x: 373.8,
+    y: 615.6,
   },
   {
     naam: 'Port Gellhorn',
@@ -120,8 +121,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Port Gellhorn',
-    x: 160,
-    y: 168,
+    x: 308.9,
+    y: 388.0,
   },
   {
     naam: 'Ambrosia',
@@ -131,8 +132,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Ambrosia',
-    x: 445,
-    y: 160,
+    x: 421.5,
+    y: 391.6,
   },
   {
     naam: 'Mount Kalaga National Park',
@@ -143,8 +144,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Mount Kalaga',
-    x: 250,
-    y: 48,
+    x: 400.4,
+    y: 305.3,
   },
   {
     naam: 'Ocean Beach',
@@ -154,8 +155,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Vice City',
-    x: 842,
-    y: 652,
+    x: 567.6,
+    y: 502.2,
   },
   {
     naam: 'Shore Drive',
@@ -166,8 +167,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar editietekst en trailers',
-    x: 852,
-    y: 606,
+    x: 549.0,
+    y: 497.8,
   },
   {
     naam: 'Washington Beach',
@@ -177,8 +178,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Ultimate Edition',
-    x: 846,
-    y: 540,
+    x: 557.7,
+    y: 443.1,
   },
   {
     naam: 'Vice Beach',
@@ -188,8 +189,8 @@ const INVOER: Invoer[] = [
     status: ['beeld'],
     statusTekst: 'Bevestigd op beeld',
     bron: 'Rockstar screenshots',
-    x: 824,
-    y: 470,
+    x: 554.3,
+    y: 484.2,
   },
   {
     naam: 'Little Cuba',
@@ -199,8 +200,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Vice City',
-    x: 636,
-    y: 566,
+    x: 474.6,
+    y: 509.1,
   },
   {
     naam: 'Tisha-Wocka flea market',
@@ -210,8 +211,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Vice City',
-    x: 650,
-    y: 616,
+    x: 424.7,
+    y: 489.4,
   },
   {
     naam: 'VC Port',
@@ -221,8 +222,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Vice City',
-    x: 768,
-    y: 678,
+    x: 517.6,
+    y: 562.2,
   },
   {
     naam: 'Downtown Vice City',
@@ -232,8 +233,8 @@ const INVOER: Invoer[] = [
     status: ['beeld'],
     statusTekst: 'Bevestigd op beeld',
     bron: 'Rockstar trailers en screenshots',
-    x: 700,
-    y: 505,
+    x: 511.6,
+    y: 504.9,
   },
   {
     naam: 'Vice City International Airport',
@@ -243,8 +244,8 @@ const INVOER: Invoer[] = [
     status: ['beeld'],
     statusTekst: 'Bevestigd op beeld',
     bron: 'Rockstar Trailer 1',
-    x: 590,
-    y: 648,
+    x: 431.7,
+    y: 536.0,
   },
   {
     naam: 'Southside Vice City',
@@ -254,8 +255,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Ultimate Edition',
-    x: 648,
-    y: 706,
+    x: 481.4,
+    y: 629.7,
   },
   {
     naam: 'Stockyard',
@@ -265,8 +266,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd', 'positie'],
     statusTekst: 'Bevestigd, positie te verifiëren',
     bron: 'Rockstar Ultimate Edition',
-    x: 690,
-    y: 440,
+    x: 501.1,
+    y: 453.5,
   },
   {
     naam: 'Peacock Bay',
@@ -276,8 +277,8 @@ const INVOER: Invoer[] = [
     status: ['beeld', 'functie'],
     statusTekst: 'Bevestigd op beeld, functie onbekend',
     bron: 'Rockstar trailer en screenshot',
-    x: 770,
-    y: 430,
+    x: 477.5,
+    y: 579.1,
   },
   {
     naam: 'Gambit Bay',
@@ -288,8 +289,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd', 'positie'],
     statusTekst: 'Bevestigd, positie te verifiëren',
     bron: 'Rockstar Ultimate Edition',
-    x: 790,
-    y: 590,
+    x: 427.1,
+    y: 681.1,
   },
   {
     naam: 'Jack of Hearts',
@@ -299,8 +300,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar personageprofiel Boobie Ike',
-    x: 722,
-    y: 604,
+    x: 445.0,
+    y: 577.6,
   },
   {
     naam: 'Only Raw Records',
@@ -310,8 +311,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: "Rockstar personageprofielen Boobie Ike en Dre'Quan Priest",
-    x: 662,
-    y: 512,
+    x: 512.3,
+    y: 475.9,
   },
   {
     naam: 'Effluvia',
@@ -321,8 +322,8 @@ const INVOER: Invoer[] = [
     status: ['beeld', 'positie'],
     statusTekst: 'Bevestigd op beeld',
     bron: 'Rockstar An Extended Look',
-    x: 730,
-    y: 520,
+    x: 496.9,
+    y: 540.4,
   },
   {
     naam: 'Delights Cabaret',
@@ -332,8 +333,8 @@ const INVOER: Invoer[] = [
     status: ['beeld'],
     statusTekst: 'Bevestigd op beeld',
     bron: 'Rockstar screenshot',
-    x: 190,
-    y: 196,
+    x: 291.5,
+    y: 379.2,
   },
   {
     naam: 'Stock 305',
@@ -343,8 +344,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd', 'positie'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Ultimate Edition',
-    x: 672,
-    y: 420,
+    x: 490.7,
+    y: 403.0,
   },
   {
     naam: 'Electric Fang Tattoo',
@@ -355,8 +356,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd', 'positie'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Ultimate Edition',
-    x: 710,
-    y: 418,
+    x: 472.8,
+    y: 447.9,
   },
   {
     naam: 'Ocean View Hotel',
@@ -366,8 +367,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd', 'positie'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Vintage Vice City Pack',
-    x: 836,
-    y: 628,
+    x: 533.0,
+    y: 537.2,
   },
   {
     naam: 'Allied Crystal sugar refinery',
@@ -377,8 +378,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Ambrosia',
-    x: 478,
-    y: 186,
+    x: 405.2,
+    y: 323.6,
   },
   {
     naam: 'Leonida Penitentiary',
@@ -388,8 +389,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd', 'positie'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar personageprofiel Lucia',
-    x: 330,
-    y: 290,
+    x: 307.3,
+    y: 336.8,
   },
   {
     naam: 'Shore Court garage',
@@ -400,8 +401,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Vintage Vice City Pack',
-    x: 820,
-    y: 672,
+    x: 558.6,
+    y: 523.4,
   },
   {
     naam: 'Paradise Garage Watson Bay',
@@ -411,8 +412,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd', 'positie'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Ultimate Edition',
-    x: 742,
-    y: 380,
+    x: 482.2,
+    y: 435.5,
   },
   {
     naam: 'Rideout Customs',
@@ -423,8 +424,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd', 'positie'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Ultimate Edition',
-    x: 600,
-    y: 470,
+    x: 459.3,
+    y: 393.6,
   },
   {
     naam: "One-Eyed Willie's Mod Shop Lake Leonida",
@@ -468,8 +469,8 @@ const INVOER: Invoer[] = [
     status: ['beeld'],
     statusTekst: 'Bevestigd op beeld',
     bron: 'Rockstar screenshot',
-    x: 300,
-    y: 968,
+    x: 375.6,
+    y: 721.2,
   },
   {
     naam: 'Leonida Keys bruggen',
@@ -479,8 +480,8 @@ const INVOER: Invoer[] = [
     status: ['beeld'],
     statusTekst: 'Bevestigd op beeld',
     bron: 'Rockstar Trailer 2',
-    x: 590,
-    y: 836,
+    x: 379.4,
+    y: 672.8,
   },
   {
     naam: 'Grassrivers wetland',
@@ -491,8 +492,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Grassrivers',
-    x: 500,
-    y: 610,
+    x: 395.2,
+    y: 547.9,
   },
   {
     naam: 'Lake Leonida',
@@ -502,8 +503,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Ultimate Edition',
-    x: 585,
-    y: 325,
+    x: 450.0,
+    y: 361.2,
   },
   {
     naam: 'Leonida-Gloriana line',
@@ -513,8 +514,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Only in Leonida: Mount Kalaga',
-    x: 520,
-    y: 22,
+    x: 376.5,
+    y: 126.2,
   },
   {
     naam: 'PTT Youngin$ compound',
@@ -525,8 +526,8 @@ const INVOER: Invoer[] = [
     status: ['bevestigd'],
     statusTekst: 'Bevestigd',
     bron: 'Rockstar Ultimate Edition',
-    x: 620,
-    y: 728,
+    x: 425.3,
+    y: 651.2,
   },
 ]
 
