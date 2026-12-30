@@ -95,6 +95,7 @@ export function voegTilesToe(L: any, map: any) {
   const laag = L.tileLayer(TILE_URL_TEMPLATE, {
     tileSize: TILE_SIZE,
     pane: 'gtadb-tiles',
+    minZoom: -3,
     minNativeZoom: 0,
     maxNativeZoom: TILE_MAX_NATIVE_ZOOM,
     maxZoom: TILE_MAX_ZOOM,
