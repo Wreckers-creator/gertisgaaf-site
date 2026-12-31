@@ -244,10 +244,9 @@ export default function CatalogusSectie() {
             Volledige dataset: {DATASET_TOTAAL} items — bekijk de categorieën
           </summary>
           <p className="mt-2 text-muted-foreground">
-            Dit zijn de totalen uit de dataset. Alle items zonder geverifieerde positie staan live in deze catalogus, uit alle categorieën.
-            De overige dataset-items staan als pin of gebiedsmarker op de kaart hierboven.
-            Items die nog niet zijn overgenomen
-            worden pas toegevoegd als ze zijn overgenomen en gecontroleerd.
+            Dit zijn de totalen uit de dataset. Alle openbare items staan live in deze catalogus, uit alle categorieën.
+            Items met een geverifieerde positie staan óók als pin of gebiedsmarker op de kaart hierboven;
+            items zonder geverifieerde positie staan alleen hier in de catalogus, eerlijk gemarkeerd als &quot;Positie te verifiëren&quot;.
           </p>
           <ul className="mt-3 grid grid-cols-1 gap-1 sm:grid-cols-2">
             {DATASET_CATEGORIEEN.map((c) => (
