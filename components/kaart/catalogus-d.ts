@@ -1,5 +1,8 @@
 // D-items (30-12-2026): 198 dataset-items zonder pin, alleen catalogus.
 // + 43 items toegevoegd 31-12-2026 (dataset 822 -> 865), zelfde formaat.
+// + 1 item 31-12-2026 06:16 (dataset 865 -> 866): Albany Cereza Manana.
+// + 2 items 31-12-2026 07:16 (dataset 866 -> 868): Mount Kalaga-vlagvuurwerk + Catch Me If You Can-trofee (VCIA).
+// + 6 items 31-12-2026 08:16 (dataset 868 -> 874): Billy's Pink Pig-glitch, Gold Scarab Windsor, Tractor Revenge/Stanley-pet, Topper-auto's Key Lento, Cal's Piggsy-tatoeage (GR = fan-interpretatie), Avery Pawn-kluiscode.
 // Rij: [naam, categoriecode, statuscode]. Codes als in locaties-batch2.ts;
 // GB = Gebieden & counties, GL = Geruchten, leaks & fan-concepts.
 import type { CatalogusItem } from './catalogus-data'
@@ -257,6 +260,15 @@ const RIJEN: [string, string, string][] = [
   ["Spiderweb Coquette (party house Key Lento, code 092319)", "VO", "MB"],
   ["Clive's Bucket Hat (Bring Out the Chimp)", "MI", "IG"],
   ["Scared Shit Coveralls (Big House Storage, Crosstown)", "GE", "MB"],
+  ["Albany Cereza Manana (Scarface-auto, Waxman Island)", "VO", "MB"],
+  ["Vlag planten op Mount Kalaga-top geeft vuurwerkshow", "GE", "MB"],
+  ["Catch Me If You Can-trofee — jet stelen bij VCIA-gates", "GE", "MB"],
+  ["Billy's Pink Pig-politieauto bewaren via Pegassi Residences-glitch", "VO", "MB"],
+  ["Buckingham Gold Scarab Windsor (Waning Sands-villa)", "VO", "MB"],
+  ["Tractor Revenge — Stanley Engines-pet van Caleb", "MI", "MB"],
+  ["Topper-auto's in Key Lento: Cousin Carlo's Akane + Shrimp and Save Shifter", "VO", "MB"],
+  ["Cal's Piggsy-tatoeage (Manhunt-verwijzing)", "GE", "GR"],
+  ["Avery Pawn-kluiscode komt van het personeel (geen vaste code)", "RF", "MB"],
 ]
 export const CATALOGUS_D_ITEMS: CatalogusItem[] = RIJEN.map(([naam, cat, status]) => ({
   id: slug(naam),
