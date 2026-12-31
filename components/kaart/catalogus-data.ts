@@ -1,6 +1,6 @@
 // Catalogusdata voor /kaart.
 // Eerlijke eerste batch uit de dataset kaart-data.json (gta6-kaart-29dec).
-// De dataset telt 822 items (814 publiek). Hiervan staan er 238 live in deze catalogus (44 basis incl. 4 D-items + 194 D-items zonder pin):
+// De dataset telt 865 items (857 publiek). Hiervan staan er 281 live in deze catalogus (44 basis + 237 D-items zonder pin):
 // alle 12 items uit "Gebieden & counties" en 32 van de 74 items uit
 // "Plaatsen & wijken". De overige 770 items zijn nog niet overgenomen.
 // Alle items hebben x: null en y: null en positieTeVerifieren: true:
@@ -19,24 +19,24 @@ export type CatalogusItem = {
   positieTeVerifieren: true;
 };
 
-// Totaal aantal items in de dataset: 822, waarvan 814 publiek (822 = 814 publiek + 8 interne CORRECTIE-rijen).
-import { CATALOGUS_D_ITEMS } from './catalogus-d'; export const DATASET_TOTAAL = 822; export const DATASET_PUBLIEK = 814;
+// Totaal aantal items in de dataset: 865, waarvan 857 publiek (865 = 857 publiek + 8 interne CORRECTIE-rijen).
+import { CATALOGUS_D_ITEMS } from './catalogus-d'; export const DATASET_TOTAAL = 865; export const DATASET_PUBLIEK = 857;
 
 // Categorieen met aantallen uit de volledige dataset (dataset-rapport). Dit zijn
 // datasettotalen, geen live aantallen: alleen de categorieen hieronder
 // met live items staan echt in CATALOGUS_ITEMS.
 export const DATASET_CATEGORIEEN: { naam: string; aantal: number }[] = [
   { naam: "Landmarks & natuur", aantal: 121 },
-  { naam: "Rare finds & loot", aantal: 94 },
-  { naam: "Winkels & diensten", aantal: 78 },
-  { naam: "Voertuigen & garages", aantal: 77 },
-  { naam: "Geheimen & easter eggs", aantal: 75 },
+  { naam: "Rare finds & loot", aantal: 99 },
+  { naam: "Winkels & diensten", aantal: 79 },
+  { naam: "Voertuigen & garages", aantal: 88 },
+  { naam: "Geheimen & easter eggs", aantal: 94 },
   { naam: "Plaatsen & wijken", aantal: 74 },
   { naam: "Mysteries", aantal: 57 },
-  { naam: "Dieren & legendarisch", aantal: 55 },
-  { naam: "Collectibles & cards", aantal: 52 },
+  { naam: "Dieren & legendarisch", aantal: 59 },
+  { naam: "Collectibles & cards", aantal: 63 },
   { naam: "Activiteiten & minigames", aantal: 44 },
-  { naam: "Missies & questlines", aantal: 33 },
+  { naam: "Missies & questlines", aantal: 36 },
   { naam: "Eten/drinken & uitgaan", aantal: 16 },
   { naam: "Geruchten/leaks & fan-concepts", aantal: 15 },
   { naam: "Gebieden & counties", aantal: 12 },

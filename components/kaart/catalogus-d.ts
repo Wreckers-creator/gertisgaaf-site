@@ -1,4 +1,5 @@
 // D-items (30-12-2026): 198 dataset-items zonder pin, alleen catalogus.
+// + 43 items toegevoegd 31-12-2026 (dataset 822 -> 865), zelfde formaat.
 // Rij: [naam, categoriecode, statuscode]. Codes als in locaties-batch2.ts;
 // GB = Gebieden & counties, GL = Geruchten, leaks & fan-concepts.
 import type { CatalogusItem } from './catalogus-data'
@@ -13,7 +14,7 @@ const CATEGORIE: Record<string, string> = {
 const STATUS: Record<string, string> = {
   IG: 'In game gerapporteerd', OB: 'Officieel bevestigd', TR: 'Trailer/beeld',
   MB: 'Bevestigd (meerdere bronnen)', GR: 'Gerucht', GO: 'Gerucht/onopgelost',
-  LK: 'Leak', LG: 'Leak/gerucht', ON: 'Onbekend',
+  LK: 'Leak', LG: 'Leak/gerucht', ON: 'Onbekend', GM: 'Gemeld (nog te verifiëren)',
 }
 function slug(naam: string): string {
   return naam.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')
@@ -213,6 +214,49 @@ const RIJEN: [string, string, string][] = [
   ["Ambrosia County", "GL", "LG"],
   ["Ekanfinaka", "GL", "LG"],
   ["Gloriana-domeinverkoop ($2.000)", "GL", "GR"],
+  ["Sirius Holdout Sungrazer (gratis '61 classic, Anti Sugar-garage Ambrosia)", "VO", "MB"],
+  ["Georgie Macklerath gold card (Vice City Manatees, Anti Sugar-garage)", "CO", "MB"],
+  ["Maleek Rivers gold card (kluiscode 02605, Ocean Beach-garage)", "CO", "MB"],
+  ["Marquise Bernard card (Los Santos Panic, ton bij Kenton's shop Key Lento)", "CO", "MB"],
+  ["Letterlijk easter egg-nest (Bluegrass Antenna Mast, bij Hamlet)", "GE", "MB"],
+  ["Pfister Gentrifier Comet (unieke Comet S2 via ei-secret + Salton-lab)", "VO", "MB"],
+  ["Patriot Cat (vlaggenkat bij Lake Tallaloko)", "DI", "MB"],
+  ["Drie kaarten bij het Patriot Cat-huis (Lake Tallaloko)", "CO", "MB"],
+  ["Couch Lady-val en Hyde Island-jacht (Island Poacher FF-50)", "MI", "MB"],
+  ["Novak Laurent Argonaut-horloge (villa Catalan Key)", "CO", "MB"],
+  ["Jumbo de alligator (Alpha-winkel, Port Gellhorn)", "DI", "MB"],
+  ["Gary de alligator met cowboyhoed (Key Lento)", "DI", "IG"],
+  ["Fleeca Ocean Beach-kluis open schieten (glitch)", "GE", "MB"],
+  ["Buckskin Swamp-bordschat (reflectie)", "GE", "GM"],
+  ["Coil-auto die dieven naar de politie rijdt", "GE", "MB"],
+  ["Thrax Sport Hood Lights onzichtbare barrière (glitch)", "GE", "GM"],
+  ["Politie trekt in bij Jasons penthouse (glitch)", "GE", "GM"],
+  ["Opblaasbare flamingo-cheat (50 flamingo's)", "GE", "GM"],
+  ["Benefactor Schutzen achter wit hek (Vespucci Island)", "VO", "GM"],
+  ["Pelican River-python met telefoonclue", "GE", "GM"],
+  ["Stalker-oproep bij Manifest Canyon-toren", "GE", "GM"],
+  ["Lucia reageert op Kelly Rowland op de radio", "GE", "GM"],
+  ["Gevangenistunnel — Convict Kalinga .50 en Stallion-garage", "GE", "GM"],
+  ["Patriarch DRX — Kalaga Reservoir droogleggen", "RF", "GM"],
+  ["Zes geheime garages aan SW 7th Avenue (Salton)", "VO", "GM"],
+  ["Balsero-bunker — gratis Hauners H-AT", "RF", "GM"],
+  ["Kluis in oude baksteenfabriek bij Bonanza", "RF", "GM"],
+  ["LIV AS1 Blista (Camp Moonflower)", "VO", "IG"],
+  ["Snowbird Raccoon (Key Lento)", "DI", "IG"],
+  ["Rightwing (Bronze) — reuzenbeker 247-station Key Lento", "CO", "IG"],
+  ["Jada Watts (Silver) — tuinkabouter zuidstrand Bobcat Key", "CO", "IG"],
+  ["Matching tattoos Jason & Lucia (Hot Together-scène)", "GE", "IG"],
+  ["B'ryan Barnett (Silver) — Perry's foodtruck Loggerhead Road, Bobcat Key", "CO", "IG"],
+  ["Silver Age Betrayal (Maroon) — toiletten Bobcat Bight, Bobcat Key", "CO", "IG"],
+  ["Dode bungeejumper onder Emerald Bridge (Capri) + Verdant Shades", "GE", "IG"],
+  ["Palmis Liquor / Cigar Import Front — achterkamerkluis (code 1426)", "GE", "IG"],
+  ["Dumpster Lawyer (Dumpster K17 MCD)", "GE", "MB"],
+  ["Hung Carbon RS (superbike in boom bij Belville)", "VO", "MB"],
+  ["Black Moth Kamacho (Watson Bay Safehouse)", "VO", "MB"],
+  ["Devil's Rope Gauntlet (Hog Stars Garage, Ambrosia)", "VO", "MB"],
+  ["Spiderweb Coquette (party house Key Lento, code 092319)", "VO", "MB"],
+  ["Clive's Bucket Hat (Bring Out the Chimp)", "MI", "IG"],
+  ["Scared Shit Coveralls (Big House Storage, Crosstown)", "GE", "MB"],
 ]
 export const CATALOGUS_D_ITEMS: CatalogusItem[] = RIJEN.map(([naam, cat, status]) => ({
   id: slug(naam),
