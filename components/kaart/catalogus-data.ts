@@ -1,8 +1,8 @@
 // Catalogusdata voor /kaart.
 // Eerlijke eerste batch uit de dataset kaart-data.json (gta6-kaart-29dec).
-// De dataset telt 865 items (857 publiek). Hiervan staan er 281 live in deze catalogus (44 basis + 237 D-items zonder pin):
-// alle 12 items uit "Gebieden & counties" en 32 van de 74 items uit
-// "Plaatsen & wijken". De overige 770 items zijn nog niet overgenomen.
+// De dataset telt 875 items (867 publiek). ALLE 867 publieke items staan nu live in deze
+// catalogus: 44 basis + 246 D-items (catalogus-d.ts) + 577 rest-items (catalogus-rest.ts).
+// Alleen de 8 interne CORRECTIE-rijen uit de dataset zijn bewust niet-publiek.
 // Alle items hebben x: null en y: null en positieTeVerifieren: true:
 // er worden dus geen pins op de kaart verzonnen. Foto's staan er niet
 // bij, omdat er geen echte beelden voor deze items in het project zijn.
@@ -19,28 +19,30 @@ export type CatalogusItem = {
   positieTeVerifieren: true;
 };
 
-// Totaal aantal items in de dataset: 865, waarvan 857 publiek (865 = 857 publiek + 8 interne CORRECTIE-rijen).
-import { CATALOGUS_D_ITEMS } from './catalogus-d'; export const DATASET_TOTAAL = 865; export const DATASET_PUBLIEK = 857;
+// Totaal aantal items in de dataset: 875, waarvan 867 publiek (875 = 867 publiek + 8 interne CORRECTIE-rijen).
+import { CATALOGUS_D_ITEMS } from './catalogus-d';
+import { CATALOGUS_REST_ITEMS } from './catalogus-rest';
+export const DATASET_TOTAAL = 875; export const DATASET_PUBLIEK = 867;
 
-// Categorieen met aantallen uit de volledige dataset (dataset-rapport). Dit zijn
-// datasettotalen, geen live aantallen: alleen de categorieen hieronder
-// met live items staan echt in CATALOGUS_ITEMS.
+// Categorieen met aantallen uit de volledige dataset (dataset-rapport, dus
+// inclusief de 8 interne CORRECTIE-rijen; som = DATASET_TOTAAL). Alle publieke
+// items uit alle categorieen staan live in CATALOGUS_ITEMS.
 export const DATASET_CATEGORIEEN: { naam: string; aantal: number }[] = [
   { naam: "Landmarks & natuur", aantal: 121 },
-  { naam: "Rare finds & loot", aantal: 99 },
+  { naam: "Rare finds & loot", aantal: 100 },
+  { naam: "Geheimen & easter eggs", aantal: 98 },
+  { naam: "Voertuigen & garages", aantal: 92 },
   { naam: "Winkels & diensten", aantal: 79 },
-  { naam: "Voertuigen & garages", aantal: 88 },
-  { naam: "Geheimen & easter eggs", aantal: 94 },
   { naam: "Plaatsen & wijken", aantal: 74 },
-  { naam: "Mysteries", aantal: 57 },
-  { naam: "Dieren & legendarisch", aantal: 59 },
   { naam: "Collectibles & cards", aantal: 63 },
+  { naam: "Dieren & legendarisch", aantal: 59 },
+  { naam: "Mysteries", aantal: 57 },
   { naam: "Activiteiten & minigames", aantal: 44 },
-  { naam: "Missies & questlines", aantal: 36 },
-  { naam: "Eten/drinken & uitgaan", aantal: 16 },
-  { naam: "Geruchten/leaks & fan-concepts", aantal: 15 },
+  { naam: "Missies & questlines", aantal: 37 },
+  { naam: "Eten, drinken & uitgaan", aantal: 16 },
+  { naam: "Geruchten, leaks & fan-concepts", aantal: 15 },
   { naam: "Gebieden & counties", aantal: 12 },
-  { naam: "Verhaalplekken & safehouses", aantal: 8 },
+  { naam: "Verhaalplekken & safehouses", aantal: 8 }
 ];
 
 const CATALOGUS_BASIS: CatalogusItem[] = [
@@ -90,7 +92,7 @@ const CATALOGUS_BASIS: CatalogusItem[] = [
   
 ];
 
-export const CATALOGUS_ITEMS: CatalogusItem[] = [...CATALOGUS_BASIS, ...CATALOGUS_D_ITEMS]; // Aantallen per categorie, berekend uit de live items (nooit hardcoden).
+export const CATALOGUS_ITEMS: CatalogusItem[] = [...CATALOGUS_BASIS, ...CATALOGUS_D_ITEMS, ...CATALOGUS_REST_ITEMS]; // Aantallen per categorie, berekend uit de live items (nooit hardcoden).
 export function catalogusAantallenPerCategorie(): { naam: string; aantal: number }[] {
   const telling = new Map<string, number>();
   for (const item of CATALOGUS_ITEMS) {
